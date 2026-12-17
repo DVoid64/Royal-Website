@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Drei Richtungen</title>
+<style>
+@font-face { font-family: "Gloock"; src: url("../fonts/Gloock-Regular.ttf"); }
+@font-face { font-family: "Inst"; src: url("../fonts/InstrumentSans-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Inst"; src: url("../fonts/InstrumentSans-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Jost"; src: url("../../assets/fonts/jost-latin.woff2"); font-weight: 100 900; }
+@page { size: 105mm 216mm; margin: 0; }
+:root { --navy:#0A1128; --gold:#D6A83E; --gold-soft:#EBC874; --royal:#2457E0; --m:9mm; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #9aa0ad; }
+body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width:105mm; height:216mm; position:relative; overflow:hidden; margin:0 auto 10mm; background:#fff; }
+
+/* ===== A: Foto-Plakat ===== */
+.a { font-family:"Inst"; color:var(--navy); }
+.a .bar { height:27mm; background:var(--navy); display:flex; align-items:center; gap:3.5mm; padding:3mm var(--m) 0; }
+.a .bar img { width:21mm; }
+.a .bar p { color:#fff; font-weight:700; font-size:9.5pt; line-height:1.25; }
+.a .bar p span { color:var(--gold-soft); font-weight:400; }
+.a .photo { height:86mm; background:url("../../assets/img/photos/gebaeudereinigung.webp") center 70%/cover; }
+.a .photo { background-image:url("../../assets/img/photos/baustellen-endreinigung.webp"); background-position: 40% 60%; }
+.a .body { padding:6mm var(--m) 0; }
+.a h1 { font-weight:700; font-size:25pt; line-height:1; letter-spacing:-.02em; }
+.a .lead { margin-top:3mm; font-size:9.6pt; line-height:1.4; color:#3d4563; }
+.a ul { list-style:none; margin-top:4mm; display:grid; grid-template-columns:1fr 1fr; gap:1.6mm 3mm; font-size:9pt; font-weight:700; }
+.a li { border-top:.5mm solid var(--gold); padding-top:1.2mm; }
+.a .call { position:absolute; left:0; right:0; bottom:0; height:33mm; background:var(--gold); padding:5mm var(--m) 0; color:var(--navy); }
+.a .call p { font-size:9pt; font-weight:700; }
+.a .call b { display:block; font-size:24pt; letter-spacing:-.01em; margin-top:.5mm; }
+.a .call small { display:block; font-size:7.6pt; margin-top:1mm; }
+
+/* ===== B: Hell und direkt ===== */
+.b { font-family:"Jost"; color:var(--navy); padding:10mm var(--m) 0; }
+.b .logo { display:flex; align-items:center; gap:3mm; }
+.b .logo span { width:15mm; height:15mm; border-radius:50%; background:var(--navy); display:grid; place-items:center; }
+.b .logo span img { width:12mm; }
+.b .logo p { font-size:8.6pt; line-height:1.25; font-weight:500; }
+.b h1 { margin-top:9mm; font-weight:600; font-size:31pt; line-height:.98; letter-spacing:-.025em; }
+.b h1 em { font-style:normal; color:var(--royal); }
+.b .lead { margin-top:4mm; font-size:10.4pt; line-height:1.38; font-weight:400; }
+.b .pic { margin:6mm 0 0; height:66mm; border-radius:3mm; background:url("../../assets/img/photos/branche-privat.webp") center 62%/cover; }
+.b ol { list-style:none; margin-top:5mm; display:grid; gap:2mm; counter-reset:s; }
+.b ol li { counter-increment:s; display:grid; grid-template-columns:7mm 1fr; font-size:9.4pt; line-height:1.3; }
+.b ol li::before { content:counter(s); width:5mm; height:5mm; border-radius:50%; background:var(--royal); color:#fff; font-size:7.4pt; font-weight:600; display:grid; place-items:center; }
+.b .call { position:absolute; left:0; right:0; bottom:0; height:30mm; background:var(--royal); color:#fff; padding:5.5mm var(--m) 0; }
+.b .call p { font-size:9pt; font-weight:500; }
+.b .call b { display:block; font-size:25pt; font-weight:600; letter-spacing:-.01em; margin-top:.4mm; }
+
+/* ===== C: Royal ===== */
+.c { background:var(--navy); color:#fff; font-family:"Inst"; text-align:center; }
+.c .frame { position:absolute; inset:7mm; border:.35mm solid rgba(214,168,62,.55); }
+.c .logo { width:36mm; margin:13mm auto 0; display:block; }
+.c h1 { font-family:"Gloock"; font-weight:400; font-size:24pt; line-height:1.05; margin-top:4mm; padding:0 11mm; }
+.c .lead { margin:3mm auto 0; width:74mm; font-size:9.2pt; line-height:1.42; color:#d6dae6; }
+.c .arch { width:62mm; height:66mm; margin:6mm auto 0; border-radius:31mm 31mm 0 0; background:url("../../assets/img/photos/privathaushalte.webp") 45% center/cover; outline:.35mm solid var(--gold); outline-offset:1.6mm; }
+.c .who { margin-top:5mm; font-size:9pt; line-height:1.4; color:#d6dae6; }
+.c .who strong { color:#fff; }
+.c .call { position:absolute; left:7mm; right:7mm; bottom:7mm; padding:4.5mm 0 4.5mm; border-top:.35mm solid rgba(214,168,62,.55); }
+.c .call p { font-size:8.6pt; color:#d6dae6; }
+.c .call b { display:block; font-family:"Gloock"; font-weight:400; font-size:24pt; color:var(--gold-soft); margin-top:.6mm; }
+.c .call small { display:block; font-size:7.4pt; color:#a9b1c9; margin-top:.6mm; }
+</style></head><body>
+
+<!-- A -->
+<section class="page a">
+  <div class="bar"><img src="../../assets/img/logo-full-720.webp" alt=""><p>Royal Clean<br><span>Reinigungsfirma aus Oberhausen</span></p></div>
+  <div class="photo"></div>
+  <div class="body">
+    <h1>Wir putzen.<br>Sie haben frei.</h1>
+    <p class="lead">Wohnung, Haus oder Fenster in Oberhausen. Sie sagen, was sauber werden soll. Wir nennen vorher einen festen Preis.</p>
+    <ul><li>Wohnung und Haus</li><li>Fenster</li><li>Treppenhaus</li><li>Umzug und Auszug</li><li>Sofa und Teppich</li><li>Terrasse</li></ul>
+  </div>
+  <div class="call"><p>Anrufen oder per WhatsApp schreiben:</p><b>0176 762 757 92</b><small>Angebot kostenlos · kein Vertrag · Anfahrt in Oberhausen frei</small></div>
+</section>
+
+<!-- B -->
+<section class="page b">
+  <div class="logo"><span><img src="../../assets/img/logo-full-720.webp" alt=""></span><p><strong>Royal Clean Services</strong><br>Reinigungsfirma, Oberhausen</p></div>
+  <h1>Putzhilfe<br>gesucht?<br><em>Wir kommen.</em></h1>
+  <p class="lead">Für Wohnung, Haus und Fenster in ganz Oberhausen. Einmalig oder jede Woche.</p>
+  <div class="pic"></div>
+  <ol>
+    <li>Sie schicken uns ein Foto per WhatsApp.</li>
+    <li>Sie bekommen einen festen Preis.</li>
+    <li>Wir kommen zum Termin und putzen.</li>
+  </ol>
+  <div class="call"><p>WhatsApp oder Anruf:</p><b>0176 762 757 92</b></div>
+</section>
+
+<!-- C -->
+<section class="page c">
+  <div class="frame"></div>
+  <img class="logo" src="../../assets/img/logo-full-720.webp" alt="">
+  <h1>Ihre Reinigungsfirma aus Oberhausen</h1>
+  <p class="lead">Wir reinigen Wohnungen, Häuser und Fenster. Gründlich, pünktlich und zum festen Preis.</p>
+  <div class="arch"></div>
+  <p class="who">Bei uns putzen die Inhaber selbst:<br><strong>Amir und Yasin.</strong></p>
+  <div class="call"><p>Anrufen oder per WhatsApp schreiben:</p><b>0176 762 757 92</b><small>Angebot kostenlos und unverbindlich</small></div>
+</section>
+</body></html>
