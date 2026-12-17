@@ -1,65 +1,67 @@
-/* Flyer DIN lang: 99 x 210 mm Endformat + 3 mm Beschnitt rundum = 105 x 216 mm. */
-@font-face { font-family: "Cormorant Garamond"; src: url("../assets/fonts/cormorant-garamond-latin.woff2") format("woff2"); font-weight: 400 700; }
-@font-face { font-family: "Jost"; src: url("../assets/fonts/jost-latin.woff2") format("woff2"); font-weight: 300 600; }
+/* Flyer DIN lang: 99 x 210 mm Endformat + 3 mm Beschnitt rundum = 105 x 216 mm.
+   Gestaltungsidee: flyer/gestaltung.md ("Klare Bahn"). */
+@font-face { font-family: "Gloock"; src: url("fonts/Gloock-Regular.ttf"); }
+@font-face { font-family: "Instrument Sans"; src: url("fonts/InstrumentSans-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Instrument Sans"; src: url("fonts/InstrumentSans-Bold.ttf"); font-weight: 700; }
 
 @page { size: 105mm 216mm; margin: 0; }
 
 :root {
-  --navy: #0A1128; --navy-2: #121B3D; --gold: #D6A83E; --gold-soft: #F0D28A;
-  --paper: #FFFFFF; --ink: #0A1128; --ink-2: #464E68; --line: #DADDE5;
-  --on-navy: #E8EBF4; --on-navy-2: #B5BCD2;
+  --navy: #0A1128; --gold: #D6A83E; --gold-soft: #EBC874;
+  --paper: #FFFFFF; --ink: #0A1128; --ink-2: #4A5270; --line: #DCDFE7;
+  --on-navy: #E6E9F2; --on-navy-2: #A9B1C9;
   --m: 9mm; /* 3 mm Beschnitt + 6 mm Rand */
+  --serif: "Gloock", Georgia, serif; --sans: "Instrument Sans", sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: #888; }
-body { font-family: "Jost", sans-serif; color: var(--ink); font-variant-numeric: tabular-nums lining-nums; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: var(--sans); color: var(--ink); font-variant-numeric: tabular-nums lining-nums; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .page { width: 105mm; height: 216mm; position: relative; overflow: hidden; break-after: page; margin: 0 auto 10mm; background: var(--paper); }
 @media print { .page { margin: 0; } html, body { background: none; } }
 
 /* ---------- Vorderseite ---------- */
 .front { background: var(--navy); color: #fff; }
-.front .photo { position: absolute; inset: 0 0 auto 0; height: 113mm; background: center / cover no-repeat; }
-.front .brand { position: absolute; top: 0; left: 6mm; width: 36mm; background: var(--navy); padding: 6mm 3mm 3mm; }
+.front .photo { position: absolute; inset: 0 0 auto 0; height: 124mm; background: center / cover no-repeat; }
+.front .brand { position: absolute; top: 0; left: var(--m); width: 31mm; background: var(--navy); padding: 6.5mm 2.6mm 2.6mm; }
 .front .brand img { width: 100%; display: block; }
 
-.front .text { position: absolute; top: 113mm; left: 0; right: 0; bottom: 30mm; padding: 7mm var(--m) 0; }
-.front h1 { font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 29pt; line-height: .98; letter-spacing: -.01em; color: #fff; }
-.front .sub { margin-top: 3mm; font-size: 9.6pt; line-height: 1.4; color: var(--on-navy); }
+.front .text { position: absolute; top: 124mm; left: 0; right: 0; padding: 7mm var(--m) 0; }
+.front h1 { font-family: var(--serif); font-weight: 400; font-size: 25pt; line-height: 1.02; letter-spacing: -.01em; color: #fff; }
+.front .sub { margin-top: 2.6mm; font-size: 8.8pt; line-height: 1.4; color: var(--on-navy); }
 
-.prices { margin-top: 6mm; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 3mm; }
-.prices div { padding-top: 2.4mm; border-top: .5mm solid var(--gold); }
-.prices b { display: block; font-size: 15.5pt; line-height: 1; font-weight: 600; color: var(--gold-soft); white-space: nowrap; }
-.prices b small { font-size: 9pt; font-weight: 500; }
-.prices span { display: block; margin-top: 1.2mm; font-size: 7.6pt; line-height: 1.25; color: var(--on-navy); }
+.prices { margin-top: 5mm; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 3.2mm; }
+.prices div { padding-top: 2.2mm; border-top: .4mm solid var(--gold); }
+.prices b { display: block; font-family: var(--serif); font-weight: 400; font-size: 17pt; line-height: 1; color: var(--gold-soft); white-space: nowrap; }
+.prices span { display: block; margin-top: 1.2mm; font-size: 7.2pt; line-height: 1.25; color: var(--on-navy); }
 
-.call { position: absolute; left: 0; right: 0; bottom: 0; height: 30mm; background: var(--gold); color: var(--navy); padding: 0 var(--m) 3mm; display: flex; flex-direction: column; justify-content: center; }
-.call span { font-size: 9pt; font-weight: 500; }
-.call strong { font-size: 22pt; line-height: 1.05; font-weight: 600; letter-spacing: .01em; }
+.call { position: absolute; left: 0; right: 0; bottom: 0; height: 25mm; background: var(--gold); color: var(--navy); padding: 0 var(--m) 3mm; display: flex; justify-content: space-between; align-items: center; }
+.call span { font-size: 8.2pt; line-height: 1.25; font-weight: 700; }
+.call strong { font-size: 19pt; line-height: 1; font-weight: 700; letter-spacing: .005em; white-space: nowrap; }
 
 /* ---------- Rückseite ---------- */
-.back .head { padding: 9mm var(--m) 0; display: flex; justify-content: space-between; align-items: baseline; }
-.back h2 { font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 26pt; line-height: 1; letter-spacing: -.01em; }
-.back .head p { font-size: 7.6pt; color: var(--ink-2); text-align: right; line-height: 1.3; }
+.back .head { padding: 10mm var(--m) 0; display: flex; justify-content: space-between; align-items: flex-end; }
+.back h2 { font-family: var(--serif); font-weight: 400; font-size: 30pt; line-height: .9; letter-spacing: -.01em; }
+.back .head p { font-size: 7.4pt; color: var(--ink-2); text-align: right; line-height: 1.35; }
 
-.list { margin: 3mm var(--m) 0; border-collapse: collapse; width: calc(100% - 2 * var(--m)); }
-.list td { padding: 2.1mm 0; border-bottom: .3mm solid var(--line); vertical-align: baseline; }
+.list { margin: 4mm var(--m) 0; border-collapse: collapse; width: calc(100% - 2 * var(--m)); }
+.list td { padding: 2.1mm 0; border-bottom: .25mm solid var(--line); vertical-align: baseline; }
 .list tr:first-child td { border-top: .5mm solid var(--ink); }
-.list .n { font-size: 9.6pt; font-weight: 600; line-height: 1.2; }
-.list .n small { display: block; font-size: 7.4pt; font-weight: 400; color: var(--ink-2); margin-top: .4mm; }
-.list .p { text-align: right; white-space: nowrap; font-size: 10.6pt; font-weight: 600; padding-left: 3mm; }
-.list .p small { display: block; font-size: 7.2pt; font-weight: 400; color: var(--ink-2); }
-.list .free .p { color: #1C7A4B; }
+.list .n { font-size: 9.4pt; font-weight: 700; line-height: 1.2; }
+.list .n small { display: block; font-size: 7.3pt; font-weight: 400; color: var(--ink-2); margin-top: .4mm; }
+.list .p { text-align: right; white-space: nowrap; font-family: var(--serif); font-size: 12.5pt; padding-left: 3mm; line-height: 1.05; }
+.list .p small { display: block; font-family: var(--sans); font-size: 7pt; color: var(--ink-2); margin-top: .4mm; }
+.list .free .p { font-family: var(--sans); font-weight: 700; font-size: 9.4pt; color: #17704A; }
 
-.back h3 { margin: 6mm var(--m) 0; font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 17pt; line-height: 1; }
-.steps { list-style: none; margin: 2.6mm var(--m) 0; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 3mm; counter-reset: s; }
-.steps li { counter-increment: s; font-size: 8pt; line-height: 1.3; }
-.steps li::before { content: counter(s); display: block; font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 18pt; line-height: 1; color: var(--gold); margin-bottom: .8mm; }
+.back h3 { margin: 6.5mm var(--m) 0; font-family: var(--serif); font-weight: 400; font-size: 16pt; line-height: 1; }
+.steps { list-style: none; margin: 2.8mm var(--m) 0; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 3.2mm; counter-reset: s; }
+.steps li { counter-increment: s; font-size: 7.8pt; line-height: 1.32; }
+.steps li::before { content: counter(s); display: block; font-family: var(--serif); font-size: 17pt; line-height: 1; color: var(--gold); margin-bottom: 1mm; }
 
-.contact { position: absolute; left: 0; right: 0; bottom: 0; height: 47mm; background: var(--navy); color: #fff; padding: 5.5mm var(--m) 0; display: grid; grid-template-columns: 28mm 1fr; column-gap: 5mm; }
-.qr { width: 28mm; height: 28mm; background: #fff; padding: 2mm; }
+.contact { position: absolute; left: 0; right: 0; bottom: 0; height: 47mm; background: var(--navy); color: #fff; padding: 6mm var(--m) 0; display: grid; grid-template-columns: 27mm 1fr; column-gap: 5mm; }
+.qr { width: 27mm; height: 27mm; background: #fff; padding: 2mm; }
 .qr img { width: 100%; height: 100%; display: block; }
-.contact .who { font-size: 8.2pt; line-height: 1.38; color: var(--on-navy); }
-.contact .who b { display: block; color: #fff; font-size: 9.2pt; font-weight: 600; margin-bottom: .6mm; }
-.contact .tel { margin-top: 2mm; font-size: 15pt; font-weight: 600; color: var(--gold-soft); line-height: 1; }
-.contact .web { margin-top: 1.2mm; font-size: 8.2pt; color: var(--on-navy); }
-.contact .addr { grid-column: 1 / -1; margin-top: 3mm; font-size: 6.6pt; color: var(--on-navy-2); }
+.contact .who { font-size: 8pt; line-height: 1.38; color: var(--on-navy); }
+.contact .who b { display: block; color: #fff; font-size: 9pt; font-weight: 700; margin-bottom: .6mm; }
+.contact .tel { margin-top: 2.2mm; font-size: 15pt; font-weight: 700; color: var(--gold-soft); line-height: 1; }
+.contact .web { margin-top: 1.2mm; font-size: 7.8pt; color: var(--on-navy); }
+.contact .addr { grid-column: 1 / -1; margin-top: 3.2mm; font-size: 6.6pt; color: var(--on-navy-2); }

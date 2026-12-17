@@ -6,9 +6,9 @@ from pathlib import Path
 PRIVAT = {
     "title": "Flyer Privatkunden",
     "photo": "img/wisch-privat.jpg",
-    "h1": "Wir machen Ihr Zuhause sauber.",
-    "sub": "Reinigungsfirma aus Oberhausen. Festpreis vorher, kein Vertrag, Anfahrt in Oberhausen kostenlos.",
-    "highlights": [("29 €", "pro Stunde Wohnungs­reinigung"), ("ab 6 €", "pro Fenster, innen und außen"), ("ab 79 €", "Sofa-Tiefen­reinigung")],
+    "h1": "Ihre Putzhilfe aus Oberhausen.",
+    "sub": "Wohnung, Fenster, Sofa. Festpreis vorher, kein Vertrag, Anfahrt kostenlos.",
+    "highlights": [("29 €", "pro Stunde Wohnung"), ("ab 6 €", "pro Fenster, innen und außen"), ("ab 79 €", "Sofa reinigen")],
     "tax": "Alle Preise inkl. 19 % MwSt.",
     "list": [
         ("Wohnung und Haus", "regelmäßig oder einmalig, ab 2 Stunden", "29 €", "pro Stunde"),
@@ -18,16 +18,16 @@ PRIVAT = {
         ("Treppenhaus", "fegen und wischen, alle Etagen", "ab 29 €", "pro Reinigung"),
         ("Umzugs- und Endreinigung", "besenrein oder übergabefertig", "ab 3 €", "pro m²"),
     ],
-    "steps": ["Anrufen oder ein Foto per WhatsApp schicken.", "Sie bekommen einen Festpreis, innerhalb von 24 Stunden.", "Wir kommen zu Ihrem Wunschtermin und putzen."],
+    "steps": ["Anrufen oder ein Foto per WhatsApp schicken.", "Festpreis bekommen, innerhalb von 24&nbsp;Stunden.", "Wir kommen zu Ihrem Wunschtermin."],
     "who": "Wir sind Amir und Yasin. Wir putzen selbst, Sie haben immer uns am Telefon.",
     "qr": "privat",
 }
 GEWERBE = {
     "title": "Flyer Gewerbe",
     "photo": "img/wisch-gewerbe.jpg",
-    "h1": "Wir machen Ihren Betrieb sauber.",
-    "sub": "Für Restaurants, Hotels, Büros, Praxen und Läden in Oberhausen. Vor Öffnung oder nach Feierabend, ohne Vertrag.",
-    "highlights": [("ab 27 €", "pro Stunde Büro und Praxis"), ("ab 2,50 €", "pro m² Glas und Schaufenster"), ("ab 15 €", "pro Hotelzimmer")],
+    "h1": "Gebäudereinigung aus Oberhausen.",
+    "sub": "Für Restaurants, Hotels, Büros, Praxen und Läden. Vor&nbsp;Öffnung oder nach Feierabend.",
+    "highlights": [("ab 27 €", "pro Stunde Büro, Praxis"), ("ab 2,50 €", "pro m² Glas"), ("ab 15 €", "pro Hotelzimmer")],
     "tax": "Alle Preise zzgl. 19 % MwSt.",
     "list": [
         ("Büro und Praxis", "Unterhaltsreinigung, täglich oder wöchentlich", "ab 27 €", "pro Stunde"),
@@ -37,7 +37,7 @@ GEWERBE = {
         ("Treppenhaus", "für Hausverwaltungen, auch im Turnus", "ab 25 €", "pro Reinigung"),
         ("Grund- und Bauendreinigung", "Böden, Sanitär, nach Umbau", "ab 2,50 €", "pro m²"),
     ],
-    "steps": ["Anrufen oder Fotos per WhatsApp schicken, gern auch Besichtigung.", "Sie bekommen einen Festpreis, innerhalb von 24 Stunden.", "Wir reinigen zu Ihren Zeiten, einmalig oder regelmäßig."],
+    "steps": ["Anrufen, Fotos schicken oder Besichtigung vereinbaren.", "Festpreis bekommen, innerhalb von 24&nbsp;Stunden.", "Wir reinigen zu Ihren Zeiten, ohne Vertrag."],
     "who": "Wir sind Amir und Yasin. Wir reinigen selbst und sind Ihre festen Ansprechpartner.",
     "qr": "gewerbe",
 }
@@ -69,7 +69,7 @@ def page(d):
 </section>
 
 <section class="page back">
-  <div class="head"><h2>Unsere Preise</h2><p>{d["tax"]}<br>Festpreis vor jedem Auftrag.</p></div>
+  <div class="head"><h2>Preise</h2><p>{d["tax"]}<br>Festpreis vor jedem Auftrag.</p></div>
   <table class="list"><tbody>{rows}</tbody></table>
   <h3>So einfach geht’s</h3>
   <ol class="steps">{steps}</ol>
