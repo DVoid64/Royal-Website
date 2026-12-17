@@ -60,12 +60,12 @@ Die `.htaccess` wird von GitHub Pages ignoriert. Sie ist nur für den Fall gedac
 `flyer/` enthält zwei Flyer im Format DIN lang (99 × 210 mm, als PDF mit 3 mm Beschnitt = 105 × 216 mm, beidseitig):
 
 - `flyer-privat.pdf` – Privatkunden (Code PRIVAT30)
-- `flyer-gewerbe.pdf` – Gastronomie und Gewerbe (Code GASTRO30)
+- `flyer-gewerbe.pdf` – Gewerbe: Gastronomie, Hotels, Büros, Läden, Fenster (Code GEWERBE30)
 
-Texte stehen in `privat.html` und `gewerbe.html`, die Gestaltung in `flyer.css`. Die QR-Codes öffnen WhatsApp mit einer Nachricht, die den Code enthält. Nach einer Änderung neu erzeugen:
+Texte stehen in `flyer/build_html.py`, die Gestaltung in `flyer.css`. Die QR-Codes öffnen WhatsApp mit einer Nachricht, die den Code enthält. Nach einer Änderung neu erzeugen:
 
 ```
-node flyer/build.js
+python3 flyer/build_html.py && node flyer/build.js
 ```
 
 Der Ordner wird nicht auf der Webseite veröffentlicht.
