@@ -45,3 +45,7 @@ def make(src, out, path, W=1240, H=1465, rad=.19, film=.36, seed=3):
 
 make('assets/img/photos/privathaushalte.webp', 'flyer/img/wisch-privat.jpg', [(-0.15, 0.74), (0.45, 0.36), (0.80, 0.46)])
 make('assets/img/photos/fensterreinigung.webp', 'flyer/img/wisch-gewerbe.jpg', [(-0.15, 0.76), (0.40, 0.34), (0.84, 0.47)], rad=.21, film=.42, seed=5)
+
+# Nur verschmutzt, ohne saubere Bahn: das "Kundenfoto" im Chat auf der Vorderseite
+make('assets/img/photos/fensterreinigung.webp', 'flyer/img/foto-fenster-dreckig.jpg', [(-9, -9), (-9, -9), (-9, -9)], W=1200, H=900, film=.45, seed=11)
+make('assets/img/photos/branche-bueros.webp', 'flyer/img/foto-gastraum-dreckig.jpg', [(-9, -9), (-9, -9), (-9, -9)], W=1200, H=900, film=.42, seed=12)
