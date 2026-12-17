@@ -1,43 +1,46 @@
 """Erzeugt privat.html und gewerbe.html. Texte hier ändern, dann:
 python3 flyer/build_html.py && node flyer/build.js
-Bilder neu erzeugen: python3 flyer/make_photos.py
+Design: dunkelblau/gold mit Rahmen (Richtung C), Text direkt (Richtung B).
 """
 from pathlib import Path
 
 PRIVAT = {
     "title": "Flyer Privatkunden",
-    "tag": "Reinigungsfirma<br>aus Oberhausen",
-    "h1": "Foto schicken.<br>Festpreis bekommen.",
-    "sub": "Zeigen Sie uns per WhatsApp, was sauber werden soll. Sie bekommen innerhalb von 24&nbsp;Stunden einen festen Preis. Kostenlos und unverbindlich.",
-    "chat_photo": "img/foto-fenster-dreckig.jpg",
-    "chat_q": "Hallo! Was kostet es, alle Fenster zu putzen? Innen und außen, 9 Stück.",
-    "chat_a": "Danke für das Foto! Ihren Festpreis schicken wir Ihnen heute noch. Passt Ihnen nächste Woche?",
+    "h1": "Putzhilfe gesucht?",
+    "lead": "Für Wohnung, Haus und Fenster in ganz Oberhausen. Einmalig oder jede Woche.",
+    "photo": "../assets/img/photos/privathaushalte.webp",
+    "steps": [
+        "Sie schicken uns ein Foto per WhatsApp.",
+        "Sie bekommen einen festen Preis.",
+        "Wir kommen zum Termin und putzen.",
+    ],
     "services_h": "Das machen wir für Sie",
     "services": [
-        ("Wohnung und Haus", "regelmäßig oder einmalig"),
+        ("Wohnung und Haus", "einmalig oder regelmäßig"),
         ("Fenster", "innen, außen, mit Rahmen"),
-        ("Sofa und Teppich", "Tiefenreinigung"),
         ("Treppenhaus", "im festen Turnus"),
         ("Umzug und Auszug", "übergabefertig"),
+        ("Sofa und Teppich", "Tiefenreinigung"),
         ("Terrasse und Einfahrt", "mit Hochdruck"),
     ],
     "reasons": [
-        ("Sie kennen den Preis vorher.", "Wir nennen einen Festpreis, bevor wir anfangen."),
+        ("Fester Preis vorher.", "Sie wissen, was es kostet, bevor wir anfangen."),
         ("Kein Vertrag.", "Einmal die Fenster oder jede Woche: Sie entscheiden."),
-        ("Immer dieselben Gesichter.", "Wir putzen selbst und schicken keine wechselnden Aushilfen."),
+        ("Immer dieselben Gesichter.", "Bei uns putzen die Inhaber selbst."),
         ("Anfahrt kostenlos.", "Überall in Oberhausen."),
     ],
-    "who": "Wir sind Amir und Yasin und haben Royal Clean in Oberhausen gegründet. Bei uns erreichen Sie immer einen von uns direkt.",
     "qr": "privat",
 }
 GEWERBE = {
     "title": "Flyer Gewerbe",
-    "tag": "Gebäudereinigung<br>aus Oberhausen",
-    "h1": "Foto schicken.<br>Angebot bekommen.",
-    "sub": "Schicken Sie uns per WhatsApp ein paar Fotos Ihrer Räume. Sie bekommen innerhalb von 24&nbsp;Stunden ein festes Angebot. Kostenlos und unverbindlich.",
-    "chat_photo": "img/foto-gastraum-dreckig.jpg",
-    "chat_q": "Hallo! Wir suchen eine Reinigung für unser Büro, zweimal pro Woche nach Feierabend.",
-    "chat_a": "Danke für die Fotos! Ihr Angebot kommt heute noch. Sollen wir für Donnerstag eine Besichtigung ausmachen?",
+    "h1": "Reinigungsfirma<br>gesucht?",
+    "lead": "Für Restaurants, Hotels, Büros, Praxen und Läden in Oberhausen. Regelmäßig oder einmalig.",
+    "photo": "../assets/img/photos/bueroreinigung.webp",
+    "steps": [
+        "Sie schicken uns Fotos Ihrer Räume per WhatsApp.",
+        "Sie bekommen ein festes Angebot.",
+        "Wir reinigen zu Ihren Zeiten.",
+    ],
     "services_h": "Das reinigen wir für Sie",
     "services": [
         ("Restaurants und Cafés", "Küche, Gastraum, WC"),
@@ -51,16 +54,14 @@ GEWERBE = {
         ("Zu Ihren Zeiten.", "Vor der Öffnung, nach Feierabend oder am Ruhetag."),
         ("Festes Angebot vorher.", "Keine Stundenzettel, keine Überraschungen."),
         ("Kein Vertrag, keine Mindestgröße.", "Vom Schaufenster bis zur ganzen Etage."),
-        ("Feste Ansprechpartner.", "Wir reinigen selbst und kennen Ihren Betrieb."),
+        ("Feste Ansprechpartner.", "Die Inhaber reinigen selbst und kennen Ihren Betrieb."),
     ],
-    "who": "Wir sind Amir und Yasin und haben Royal Clean in Oberhausen gegründet. Bei uns erreichen Sie immer einen von uns direkt.",
     "qr": "gewerbe",
 }
 
-ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>'
-
 
 def page(d):
+    steps = ''.join(f'<li><i>{i}</i><span>{s}</span></li>' for i, s in enumerate(d["steps"], 1))
     services = ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in d["services"])
     reasons = ''.join(f'<li><b>{a}</b> {b}</li>' for a, b in d["reasons"])
     return f'''<!doctype html>
@@ -73,51 +74,35 @@ def page(d):
 <body>
 
 <section class="page front">
-  <header class="top">
-    <img class="logo" src="../assets/img/logo-full-720.webp" alt="Royal Clean Services AY">
-    <p>{d["tag"]}</p>
-  </header>
-  <h1>{d["h1"]}</h1>
-  <p class="sub">{d["sub"]}</p>
-  <div class="chat" aria-label="Beispiel einer Anfrage per WhatsApp">
-    <div class="msg out">
-      <img src="{d["chat_photo"]}" alt="">
-      <p>{d["chat_q"]}</p>
-      <time>18:42</time>
-    </div>
-    <div class="msg in">
-      <strong>Royal Clean</strong>
-      <p>{d["chat_a"]}</p>
-      <time>18:51</time>
-    </div>
-  </div>
-  <div class="cta">
-    <div class="qr"><img src="qr-{d["qr"]}.svg" alt="QR-Code: WhatsApp an Royal Clean"></div>
-    <div class="cta-text">
-      <p class="do">Scannen, Foto schicken {ARROW}</p>
-      <p class="or">oder anrufen</p>
-      <p class="tel">0176 76275792</p>
-    </div>
+  <div class="frame"></div>
+  <img class="logo" src="../assets/img/logo-full-720.webp" alt="Royal Clean Services AY">
+  <h1>{d["h1"]}<br><em>Wir kommen.</em></h1>
+  <p class="lead">{d["lead"]}</p>
+  <div class="arch" style="background-image:url('{d["photo"]}')"></div>
+  <ol class="steps">{steps}</ol>
+  <div class="call">
+    <p>WhatsApp oder Anruf:</p>
+    <b>0176 762 757 92</b>
+    <small>Angebot kostenlos und unverbindlich</small>
   </div>
 </section>
 
 <section class="page back">
-  <div class="inner">
-    <h2>{d["services_h"]}</h2>
-    <ul class="services">{services}</ul>
-    <h2 class="h-why">Warum Royal Clean</h2>
-    <ul class="reasons">{reasons}</ul>
-  </div>
+  <h2>{d["services_h"]}</h2>
+  <ul class="services">{services}</ul>
+  <h2>Warum Royal Clean</h2>
+  <ul class="reasons">{reasons}</ul>
   <div class="contact">
-    <p class="who">{d["who"]}</p>
+    <div class="frame"></div>
+    <p class="who">Wir sind <strong>Amir und Yasin</strong> und haben Royal Clean in Oberhausen gegründet. Bei uns erreichen Sie immer einen von uns direkt.</p>
     <div class="row">
-      <div class="qr"><img src="qr-{d["qr"]}.svg" alt="QR-Code: WhatsApp an Royal Clean"></div>
+      <img class="qr" src="qr-{d["qr"]}.svg" alt="QR-Code zu WhatsApp">
       <div>
-        <p class="do">Foto per WhatsApp schicken<br>oder einfach anrufen:</p>
-        <p class="tel">0176 76275792</p>
-        <p class="ways">royalclean-ay.de</p>
+        <p>Scannen und Foto per WhatsApp schicken oder anrufen:</p>
+        <b>0176 762 757 92</b>
       </div>
     </div>
+    <p class="ways">royalclean-ay.de · info@royalclean-ay.de</p>
     <p class="addr">Royal Clean Services AY GbR · Mülheimer Straße 128 · 46045 Oberhausen</p>
   </div>
 </section>
@@ -128,5 +113,6 @@ def page(d):
 
 
 here = Path(__file__).parent
-(here / "privat.html").write_text(page(PRIVAT))
-(here / "gewerbe.html").write_text(page(GEWERBE))
+for name, d in (("privat", PRIVAT), ("gewerbe", GEWERBE)):
+    (here / f"{name}.html").write_text(page(d), encoding="utf-8")
+print("ok")
